@@ -1,6 +1,7 @@
 package com.hackapel.api.service;
 
 import com.hackapel.api.dto.*;
+import com.hackapel.api.exception.RecursoNaoEncontradoException;
 import com.hackapel.api.model.*;
 import com.hackapel.api.repository.*;
 import org.springframework.stereotype.Service;
@@ -121,7 +122,7 @@ public class GestaoEstoqueService {
 
     public MaterialEstoque buscarMaterialPorId(Long id) {
         return materialRepo.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Material nao encontrado: id=" + id));
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Material nao encontrado: id=" + id));
     }
 
     @Transactional
@@ -165,6 +166,11 @@ public class GestaoEstoqueService {
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("Nome do item na nota e obrigatorio.");
         }
+
+        if (quantidadeEntrada < 0) {
+            throw new IllegalArgumentException("Quantidade de entrada da nota nao pode ser negativa.");
+        }
+
         int qtd = Math.max(0, quantidadeEntrada);
         int min = Math.max(0, estoqueMinimoSugerido);
         String un = (unidade != null && !unidade.isBlank()) ? unidade.trim().toUpperCase() : "UNIDADE";
@@ -188,6 +194,13 @@ public class GestaoEstoqueService {
         MaterialEstoque salvo = materialRepo.save(m);
         avaliarEstoqueBaixo(salvo);
         return salvo;
+    }
+    @Transactional
+    public EventoClimatico encerrarEvento(Long id) {
+        EventoClimatico evento = eventoRepo.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Evento climatico nao encontrado: id=" + id));
+        evento.setEncerrado(true);
+        return eventoRepo.save(evento);
     }
 
 }

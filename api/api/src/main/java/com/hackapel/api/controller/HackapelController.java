@@ -1,6 +1,7 @@
 package com.hackapel.api.controller;
 
 import com.hackapel.api.dto.*;
+import com.hackapel.api.exception.RecursoNaoEncontradoException;
 import com.hackapel.api.model.*;
 import com.hackapel.api.service.GestaoEstoqueService;
 import org.springframework.http.HttpStatus;
@@ -57,12 +58,6 @@ public class HackapelController {
         service.excluirMaterial(id);
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public Map<String, String> handleBadRequest(IllegalArgumentException ex) {
-        return Map.of("erro", ex.getMessage());
-    }
-
     @PostMapping("/eventos")
     @ResponseStatus(HttpStatus.CREATED)
     public EventoClimatico criarEvento(@RequestBody EventoRequest req) {
@@ -72,6 +67,11 @@ public class HackapelController {
     @GetMapping("/eventos")
     public List<EventoClimatico> listarEventos() {
         return service.listarEventos();
+    }
+
+    @PatchMapping("/eventos/{id}/encerrar")
+    public EventoClimatico encerrarEvento(@PathVariable Long id) {
+        return service.encerrarEvento(id);
     }
 
     @PostMapping("/avisos/ia-local")
@@ -88,5 +88,17 @@ public class HackapelController {
     @PatchMapping("/avisos/{id}/resolver")
     public AvisoCompra resolverAviso(@PathVariable Long id) {
         return service.resolverAviso(id);
+    }
+
+    @ExceptionHandler(RecursoNaoEncontradoException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleNotFound(RecursoNaoEncontradoException ex) {
+        return Map.of("erro", ex.getMessage());
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleBadRequest(IllegalArgumentException ex) {
+        return Map.of("erro", ex.getMessage());
     }
 }
