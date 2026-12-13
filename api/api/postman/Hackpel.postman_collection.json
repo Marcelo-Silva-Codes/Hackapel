@@ -1,0 +1,422 @@
+{
+  "info": {
+    "_postman_id": "30d1c38b-367e-48cd-b193-d8dd42e9cfcb",
+    "name": "Hackpel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54210326",
+    "_collection_link": "https://go.postman.co/collection/54210326-30d1c38b-367e-48cd-b193-d8dd42e9cfcb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "materiais",
+      "item": [
+        {
+          "name": "lista-materiais",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/materiais",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "materiais"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "cadastrar-material",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"TELHA\",\r\n  \"unidade\": \"UNIDADE\",\r\n  \"quantidadeAtual\": 5,\r\n  \"estoqueMinimo\": 25\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/materiais",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "materiais"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "movimentar",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"deltaQuantidade\": -3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/materiais/1/movimentar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "materiais",
+                "1",
+                "movimentar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deletar-material",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/materiais/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "materiais",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "mostrar-material",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/materiais/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "materiais",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "atualizar-material",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"TELHA Vermelha\",\r\n  \"unidade\": \"UNIDADE\",\r\n  \"quantidadeAtual\": 50,\r\n  \"estoqueMinimo\": 30\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/materiais/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "materiais",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "evento",
+      "item": [
+        {
+          "name": "evento",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"tipoEvento\": \"enchente\",\r\n  \"ventoMaxKmh\": 65.0,\r\n  \"chuvaAcumuladaMm\": 150.0,\r\n  \"nivelMaxLagoaM\": 2.9,\r\n  \"numeroChamados\": 420,\r\n  \"dadoSimulado\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/eventos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "eventos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "encerrar-evento",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/eventos/1/encerrar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "eventos",
+                "1",
+                "encerrar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "listar-eventos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"tipoEvento\": \"enchente\",\r\n  \"ventoMaxKmh\": 65.0,\r\n  \"chuvaAcumuladaMm\": 150.0,\r\n  \"nivelMaxLagoaM\": 2.9,\r\n  \"numeroChamados\": 420,\r\n  \"dadoSimulado\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/eventos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "eventos"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "aviso",
+      "item": [
+        {
+          "name": "aviso",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/avisos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "avisos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "resolver-aviso",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"tipoEvento\": \"enchente\",\r\n  \"ventoMaxKmh\": 65.0,\r\n  \"chuvaAcumuladaMm\": 150.0,\r\n  \"nivelMaxLagoaM\": 2.9,\r\n  \"numeroChamados\": 420,\r\n  \"dadoSimulado\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/avisos/1/resolver",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "avisos",
+                "1",
+                "resolver"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "aviso-IA-LOCAL",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"material\": \"TELHA\",\r\n  \"quantidadeSugerida\": 300,\r\n  \"faixaMinima\": 240,\r\n  \"faixaMaxima\": 360,\r\n  \"mensagem\": \"Sugestao gerada pela IA local com base nos chamados.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/avisos/ia-local",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "avisos",
+                "ia-local"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "nota-fiscal",
+      "item": [
+        {
+          "name": "extrair-nota-fiscal",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "arquivo",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/marce/Downloads/gemini-code-1797132043400.xml"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/notas-fiscais/extrair",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "notas-fiscais",
+                "extrair"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "confirmar-nota-fiscal",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"itensConfirmados\": [\r\n    {\r\n      \"nome\": \"LONA PLASTICA REFORCADA 6X4M\",\r\n      \"unidade\": \"UNIDADE\",\r\n      \"quantidade\": 40,\r\n      \"estoqueMinimoSugerido\": 20\r\n    },\r\n    {\r\n      \"nome\": \"TELHA FIBROCIMENTO ONDULADA\",\r\n      \"unidade\": \"UNIDADE\",\r\n      \"quantidade\": 120,\r\n      \"estoqueMinimoSugerido\": 60\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/notas-fiscais/confirmar",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "notas-fiscais",
+                "confirmar"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
